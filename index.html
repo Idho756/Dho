@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konversi Mata Uang Dunia</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #ff0099, #ff6a00, #00dbde, #fc00ff);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      color: white;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    /* 🌠 Bintang Jatuh */
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 80px;
+      background: white;
+      opacity: 0.7;
+      transform: rotate(45deg);
+      animation: falling 3s linear infinite;
+    }
+    @keyframes falling {
+      0% {transform: translateY(-100px) translateX(0) rotate(45deg); opacity: 1;}
+      100% {transform: translateY(110vh) translateX(200px) rotate(45deg); opacity: 0;}
+    }
+
+    /* 🎈 Balon naik */
+    .bubble {
+      position: absolute;
+      bottom: -20px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 50%;
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      0% {transform: translateY(0) scale(1); opacity: 0.6;}
+      100% {transform: translateY(-110vh) scale(1.5); opacity: 0;}
+    }
+
+    /* ✨ Partikel berkilau */
+    .sparkle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: twinkle 2s infinite alternate;
+    }
+    @keyframes twinkle {
+      from {opacity: 0.2; transform: scale(0.5);}
+      to {opacity: 1; transform: scale(1.5);}
+    }
+
+    /* 🪐 Planet kecil orbit card */
+    .orbit {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border: 1px dashed rgba(255,255,255,0.2);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      margin-top: -100px;
+      margin-left: -100px;
+      animation: rotateOrbit 15s linear infinite;
+      pointer-events: none;
+    }
+    .planet {
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle,#ff0,#f90);
+      border-radius: 50%;
+      position: absolute;
+      top: -10px;
+      left: 90px;
+      box-shadow: 0 0 10px rgba(255,200,0,0.8);
+    }
+    @keyframes rotateOrbit {
+      from {transform: rotate(0deg);}
+      to {transform: rotate(360deg);}
+    }
+
+    /* ☁️ Awan */
+    .cloud {
+      position: absolute;
+      background: rgba(255,255,255,0.8);
+      border-radius: 50%;
+      opacity: 0.6;
+      animation: moveCloud linear infinite;
+    }
+    @keyframes moveCloud {
+      from {transform: translateX(-200px);}
+      to {transform: translateX(110vw);}
+    }
+
+    /* 🌙☀️ Toggle Mode */
+    .toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 8px 14px;
+      border-radius: 20px;
+      background: rgba(0,0,0,0.5);
+      cursor: pointer;
+      font-size: 18px;
+      user-select: none;
+      transition: all 0.3s;
+      z-index: 20;
+    }
+    .toggle:hover {
+      transform: scale(1.1);
+      background: rgba(255,255,255,0.2);
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      width: 360px;
+      z-index: 10;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      animation: fadeIn 1.2s ease;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      background: linear-gradient(90deg,#00ffe5,#ff00cc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from {text-shadow: 0 0 5px #00ffe5;}
+      to {text-shadow: 0 0 20px #ff00cc;}
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      box-shadow: 0 0 10px #00ffe5;
+    }
+
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      color: white;
+      background: linear-gradient(90deg, #ff512f, #dd2476);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(255, 80, 120, 0.8);
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #00ffea;
+      opacity: 0;
+      animation: showResult 0.7s forwards;
+    }
+
+    @keyframes showResult {
+      from {opacity: 0; transform: scale(0.8);}
+      to {opacity: 1; transform: scale(1);}
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 1px;
+      text-align: center;
+      width: 100%;
+      z-index: 10;
+    }
+
+    /* Logo sekolah */
+    .logo-container {
+      margin-top: 15px;
+      text-align: center;
+      animation: fadeIn 1.5s ease;
+    }
+    .logo-container img {
+      width: 80px;
+      height: auto;
+      border-radius: 50%;
+      box-shadow: 0 0 15px rgba(255,255,255,0.7);
+    }
+    .logo-container p {
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    /* 🌞 Tema Terang */
+    body.light {
+      background: linear-gradient(-45deg,#f9f9f9,#e0e0e0,#d0f0ff,#fff9d0);
+      color: black;
+    }
+    body.light .card {
+      background: rgba(255,255,255,0.8);
+      color: black;
+    }
+    body.light h2 {
+      background: linear-gradient(90deg,#ff0077,#0077ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    body.light .logo-container p {
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🌙☀️ Toggle -->
+  <div class="toggle" onclick="toggleTheme()">🌙</div>
+
+  <!-- Animasi tambahan -->
+  <script>
+    // 🌠 Bintang jatuh
+    for(let i=0; i<25; i++) {
+      let star = document.createElement("div");
+      star.className = "star";
+      star.style.left = Math.random() * window.innerWidth + "px";
+      star.style.animationDuration = (2 + Math.random()*3) + "s";
+      document.body.appendChild(star);
+    }
+
+    // 🎈 Balon naik
+    for(let i=0; i<15; i++) {
+      let bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.style.left = Math.random() * window.innerWidth + "px";
+      bubble.style.animationDuration = (5 + Math.random()*6) + "s";
+      bubble.style.width = bubble.style.height = (5 + Math.random()*15) + "px";
+      document.body.appendChild(bubble);
+    }
+
+    // ✨ Sparkle
+    for(let i=0; i<20; i++) {
+      let sparkle = document.createElement("div");
+      sparkle.className = "sparkle";
+      sparkle.style.top = Math.random() * window.innerHeight + "px";
+      sparkle.style.left = Math.random() * window.innerWidth + "px";
+      sparkle.style.animationDelay = (Math.random()*3) + "s";
+      document.body.appendChild(sparkle);
+    }
+
+    // ☁️ Awan
+    for(let i=0; i<6; i++) {
+      let cloud = document.createElement("div");
+      cloud.className = "cloud";
+      cloud.style.width = (80 + Math.random()*120) + "px";
+      cloud.style.height = (40 + Math.random()*60) + "px";
+      cloud.style.top = (Math.random() * window.innerHeight * 0.5) + "px";
+      cloud.style.left = (-200 - Math.random()*400) + "px";
+      cloud.style.animationDuration = (30 + Math.random()*20) + "s";
+      document.body.appendChild(cloud);
+    }
+  </script>
+
+  <div class="card">
+    <h2>🌍 Konversi Mata Uang Dunia</h2>
+    <input type="number" id="amount" placeholder="Masukkan jumlah">
+    <select id="from">
+      <option value="USD">🇺🇸 USD - Dollar</option>
+      <option value="IDR">🇮🇩 IDR - Rupiah</option>
+      <option value="EUR">🇪🇺 EUR - Euro</option>
+      <option value="JPY">🇯🇵 JPY - Yen</option>
+      <option value="GBP">🇬🇧 GBP - Poundsterling</option>
+      <option value="CNY">🇨🇳 CNY - Yuan</option>
+      <option value="AUD">🇦🇺 AUD - Dollar Australia</option>
+      <option value="CAD">🇨🇦 CAD - Dollar Kanada</option>
+      <option value="SGD">🇸🇬 SGD - Dollar Singapura</option>
+      <option value="CHF">🇨🇭 CHF - Franc Swiss</option>
+      <option value="KRW">🇰🇷 KRW - Won Korea</option>
+      <option value="INR">🇮🇳 INR - Rupee India</option>
+      <option value="MYR">🇲🇾 MYR - Ringgit Malaysia</option>
+      <option value="THB">🇹🇭 THB - Baht Thailand</option>
+      <option value="PHP">🇵🇭 PHP - Peso Filipina</option>
+      <option value="BRL">🇧🇷 BRL - Real Brasil</option>
+      <option value="MXN">🇲🇽 MXN - Peso Meksiko</option>
+      <option value="RUB">🇷🇺 RUB - Rubel Rusia</option>
+      <option value="ZAR">🇿🇦 ZAR - Rand Afrika Selatan</option>
+      <option value="SAR">🇸🇦 SAR - Riyal Saudi</option>
+    </select>
+
+    <select id="to">
+      <option value="IDR">🇮🇩 IDR - Rupiah</option>
+      <option value="USD">🇺🇸 USD - Dollar</option>
+      <option value="EUR">🇪🇺 EUR - Euro</option>
+      <option value="JPY">🇯🇵 JPY - Yen</option>
+      <option value="GBP">🇬🇧 GBP - Poundsterling</option>
+      <option value="CNY">🇨🇳 CNY - Yuan</option>
+      <option value="AUD">🇦🇺 AUD - Dollar Australia</option>
+      <option value="CAD">🇨🇦 CAD - Dollar Kanada</option>
+      <option value="SGD">🇸🇬 SGD - Dollar Singapura</option>
+      <option value="CHF">🇨🇭 CHF - Franc Swiss</option>
+      <option value="KRW">🇰🇷 KRW - Won Korea</option>
+      <option value="INR">🇮🇳 INR - Rupee India</option>
+      <option value="MYR">🇲🇾 MYR - Ringgit Malaysia</option>
+      <option value="THB">🇹🇭 THB - Baht Thailand</option>
+      <option value="PHP">🇵🇭 PHP - Peso Filipina</option>
+      <option value="BRL">🇧🇷 BRL - Real Brasil</option>
+      <option value="MXN">🇲🇽 MXN - Peso Meksiko</option>
+      <option value="RUB">🇷🇺 RUB - Rubel Rusia</option>
+      <option value="ZAR">🇿🇦 ZAR - Rand Afrika Selatan</option>
+      <option value="SAR">🇸🇦 SAR - Riyal Saudi</option>
+    </select>
+
+    <button onclick="convert()">Konversi</button>
+    <div class="result" id="result"></div>
+
+      <p>Hasil dari Kelompok 2</p>
+    </div>
+  </div>
+
+  <div class="orbit">
+    <div class="planet"></div>
+  </div>
+
+  <footer>✨ RIDHO WISNU AND ANGGA ✨</footer>
+
+  <script>
+    function convert() {
+      let amount = document.getElementById("amount").value;
+      let from = document.getElementById("from").value;
+      let to = document.getElementById("to").value;
+      let result = document.getElementById("result");
+
+      let rate = 16411; // contoh kurs USD-IDR
+      let converted = 0;
+
+      if (from === "USD" && to === "IDR") {
+        converted = amount * rate;
+        result.innerHTML = `${amount} USD = ${converted.toLocaleString()} IDR`;
+      } else if (from === "IDR" && to === "USD") {
+        converted = amount / rate;
+        result.innerHTML = `${amount} IDR = ${converted.toFixed(2)} USD`;
+      } else {
+        result.innerHTML = `${amount} ${from} = ${amount} ${to}`;
+      }
+
+      result.style.opacity = "0"; 
+      setTimeout(() => { result.style.animation = "showResult 0.7s forwards"; }, 50);
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("light");
+      document.querySelector(".toggle").innerHTML =
+        document.body.classList.contains("light") ? "☀️" : "🌙";
+    }
+  </script>
+</body>
+</html>
